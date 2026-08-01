@@ -1,10 +1,17 @@
+"""
+Alien Invasion
+Author: Daniel Joo
+Purpose: Defines the Alien Invasion class, which manages the main game loop, events, and collisions between game objects.
+Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+Date: August 1, 2026
+"""
 import sys
 import pygame
 from settings import Settings
 from game_stats import GameStats
 from ship import Ship
 from arsenal import Arsenal
-#from alien import Alien
+from alien import Alien
 from alien_fleet import AlienFleet
 from time import sleep
 from button import Button

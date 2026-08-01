@@ -1,3 +1,10 @@
+"""
+Alien Invasion
+Author: Daniel Joo
+Purpose: Defines the Settings class, which stores all configurable settings for the Alien Invasion game.
+Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+Date: August 1, 2026
+"""
 from pathlib import Path
 class Settings:
     """Stores all configurable settings for the Alien Invasion game"""

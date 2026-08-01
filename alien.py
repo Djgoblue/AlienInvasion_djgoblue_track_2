@@ -1,3 +1,10 @@
+"""
+Alien Invasion
+Author: Daniel Joo
+Purpose: Defines the Alien class, an enemy sprite that moves as part of an alien fleet.
+Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+Date: August 1, 2026
+"""
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
@@ -28,8 +35,8 @@ class Alien(Sprite):
             )
         
         self.rect = self.image.get_rect()
-        self.rect.x = x
-        self.rect.y = y
+        self.rect.x = int(x)
+        self.rect.y = int(y)
 
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
@@ -39,8 +46,8 @@ class Alien(Sprite):
         temp_speed = self.settings.fleet_speed  
             
         self.x += temp_speed * self.fleet.fleet_direction
-        self.rect.x = self.x
-        self.rect.y = self.y
+        self.rect.x = int(self.x)
+        self.rect.y = int(self.y)
 
     def check_edges(self):
         """Check if the alien has reached the left or right screen boundary.

@@ -1,3 +1,10 @@
+"""
+Alien Invasion
+Author: Daniel Joo
+Purpose: Defines the Bullet class, which represents a single bullet fired from the ship.
+Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+Date: August 1, 2026
+"""
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
@@ -27,7 +34,7 @@ class Bullet(Sprite):
     def update(self):
         """Move the bullet upward based on the set speed"""
         self.y -= self.settings.bullet_speed
-        self.rect.y = self.y
+        self.rect.y = int(self.y)
     
     def draw_bullet(self):
         """Draw the bullet at its current position."""

@@ -1,12 +1,20 @@
+"""
+Alien Invasion
+Author: Daniel Joo
+Purpose: Defines the Ship class, the player controlled ship that can move and fire bullets.
+Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+Date: August 1, 2026
+"""
 import pygame
 from typing import TYPE_CHECKING
 from arsenal import Arsenal
+from pygame.sprite import Sprite
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
 
-class Ship:
-    """THe play controlled ship, which can move horizontally and fire bullets."""
+class Ship(Sprite):
+    """The play controlled ship, which can move horizontally and fire bullets."""
     def __init__(self, game: 'AlienInvasion', arsenal: 'Arsenal'):
         """Intialize the ship's image, position, and arsenal.
 
@@ -14,6 +22,7 @@ class Ship:
             game: The AlienInvasion game instance
             arsenal: The Arsenal instance used to manage the ship's bullets.
         """
+        super().__init__()
         self.game = game
         self.settings = game.settings
         self.screen = game.screen
@@ -49,7 +58,7 @@ class Ship:
         if self.moving_left and self.rect.left > self.boundaries.left:
             self.x -= self.settings.ship_speed
 
-        self.rect.x = self.x
+        self.rect.x = int(self.x)
 
     def draw(self):
         """Draw the ship at its current position."""
@@ -72,7 +81,7 @@ class Ship:
         Returns:
             bool: True if the ship collided with any sprite in the group.
         """
-        if pygame.sprite.spritecollideany(self, other_group):
+        if pygame.sprite.spritecollideany(self, other_group): # type: ignore[arg-type]
             self._center_ship()
             return True
         return False

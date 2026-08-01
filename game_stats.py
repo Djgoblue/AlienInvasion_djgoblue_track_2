@@ -1,3 +1,10 @@
+"""
+Alien Invasion
+Author: Daniel Joo
+Purpose: Defines the Game Stats class, which tracks the player's score, lives, level, and a persistent high score across sessions.
+Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+Date: August 1, 2026
+"""
 from pathlib import Path
 import json
 
@@ -24,7 +31,7 @@ class GameStats():
     def init_saved_scores(self):
         """Load the saved high score or create a new file if none."""
         self.path = self.settings.scores_file
-        if self.path.exists() and self.path.stat.__sizeof__() > 20:
+        if self.path.exists() and self.path.stat().st_size > 20:
             contents = self.path.read_text()
             scores = json.loads(contents)
             self.hi_score = scores.get('hi_score', 0)

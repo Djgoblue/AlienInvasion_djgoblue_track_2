@@ -1,3 +1,10 @@
+"""
+Alien Invasion
+Author: Daniel Joo
+Purpose: Defines the Arsenal class, which manages the collection of bullets fired by the ship.
+Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+Date: August 1, 2026
+"""
 import pygame
 from bullet import Bullet
 from typing import TYPE_CHECKING

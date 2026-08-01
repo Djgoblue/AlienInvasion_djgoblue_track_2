@@ -1,9 +1,15 @@
+"""
+Alien Invasion
+Author: Daniel Joo
+Purpose: Defines the HUD class, which renders the score, max score, high score, level, and lives displays.
+Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+Date: August 1, 2026
+"""
 import pygame.font
-#from alien_invasion import AlienInvasion
-#from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING
 
-#if TYPE_CHECKING:
-    #from alien_invasion import AlienInvasion
+if TYPE_CHECKING:
+    from alien_invasion import AlienInvasion
 
 class HUD:
     """Displays the score, max score, and high score on screen."""
@@ -11,7 +17,7 @@ class HUD:
         """Initialize the HUD's fonts layout, and score/level/life displays.
 
         Args:
-            game: THe AlienInvasion game instance.
+            game: The AlienInvasion game instance.
         """
         self.game = game
         self.settings = game.settings
