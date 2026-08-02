@@ -11,7 +11,6 @@ from settings import Settings
 from game_stats import GameStats
 from ship import Ship
 from arsenal import Arsenal
-from alien import Alien
 from alien_fleet import AlienFleet
 from time import sleep
 from button import Button
@@ -31,7 +30,7 @@ class AlienInvasion:
             )
         pygame.display.set_caption(self.settings.name)
 
-        self.bg= pygame.image.load(self.settings.bg_file)
+        self.bg= pygame.image.load(self.settings.bg_file).convert()
         self.bg = pygame.transform.scale(self.bg,
             (self.settings.screen_w, self.settings.screen_h)
             )
@@ -51,7 +50,6 @@ class AlienInvasion:
 
         self.ship = Ship(self, Arsenal(self))
         self.alien_fleet = AlienFleet(self)
-        self.alien_fleet.create_fleet()
 
         self.play_button = Button(self, 'Play')
         self.game_active = False

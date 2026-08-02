@@ -30,7 +30,7 @@ class Arsenal:
         self._remove_bullets_offscreen()
 
     def _remove_bullets_offscreen(self):
-        """Remove bullets from the arsenal once the move past the top of the screen."""
+        """Remove bullets from the arsenal once they move past the top of the screen."""
         for bullet in self.arsenal.copy():
             if bullet.rect.bottom <= 0:
                 self.arsenal.remove(bullet)

@@ -33,7 +33,7 @@ class HUD:
 
     def _setup_life_image(self):
         """Load the image used to represent remaining lives."""
-        self.life_image = pygame.image.load(self.settings.ship_file)
+        self.life_image = pygame.image.load(self.settings.ship_file).convert_alpha()
         self.life_image = pygame.transform.scale(self.life_image, (
             self.settings.ship_w, self.settings.ship_h
             ))

@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 class Button:
     """A clickable rectangular button with text."""
     def __init__(self, game: 'AlienInvasion', msg): 
-        """Create a button and text.
+        """Create a button and its text.
 
         Args:
             game: The AlienInvasion game instance.

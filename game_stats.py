@@ -38,7 +38,6 @@ class GameStats():
         else:
             self.hi_score = 0
             self.save_scores()
-            #save the file
 
     def save_scores(self):
         """Write the current high score to scores file as JSON."""
@@ -64,24 +63,19 @@ class GameStats():
         Args:
             collisions: A dictionary of collided alens mapped to the sprites they collided with.
         """
-        # update score
         self._update_score(collisions)
-        # update max_score
         self._update_max_score()
-        # update hi_score
         self._update_hi_score()
 
     def _update_max_score(self):
         """Update the max score if the current score is higher."""
         if self.score > self.max_score:
             self.max_score = self.score
-        #print(f'Max: {self.max_score}')
 
     def _update_hi_score(self):
-            """Update the high score if the current score is higher."""
-            if self.score > self.hi_score:
-                self.hi_score = self.score
-            #print(f'Hi: {self.hi_score}')
+        """Update the high score if the current score is higher."""
+        if self.score > self.hi_score:
+            self.hi_score = self.score
 
     def _update_score(self, collisions):
         """Increase the score based on the number of aliens destroyed.
@@ -91,9 +85,7 @@ class GameStats():
         """
         for alien in collisions.values():
             self.score += self.settings.alien_points
-        #print(f'Basic: {self.score}')
 
     def update_level(self):
         """Increment the level by one."""
         self.level +=1
-        print(self.level)

@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 class Bullet(Sprite):
     """A single bullet fired from the ship, moving upward until it leaves the screen."""
     def __init__(self, game: 'AlienInvasion'):
-        """Create a bullet position at the top of the ship.
+        """Create a bullet positioned at the top of the ship.
 
         Args:
             game: The AlienInvasion game instance.
@@ -25,7 +25,7 @@ class Bullet(Sprite):
         self.screen = game.screen
         self.settings = game.settings
         
-        self.image = pygame.image.load(self.settings.bullet_file)
+        self.image = pygame.image.load(self.settings.bullet_file).convert_alpha()
         self.image = pygame.transform.scale(self.image, (self.settings.bullet_w, self.settings.bullet_h))
         self.rect = self.image.get_rect()
         self.rect.midtop = game.ship.rect.midtop
