@@ -1,41 +1,41 @@
-"""
-Alien Invasion
-Author: Daniel Joo
-Purpose: Defines the Bullet class, which represents a single bullet fired from the ship.
-Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
-Date: August 1, 2026
-"""
-import pygame
-from pygame.sprite import Sprite
-from typing import TYPE_CHECKING
+# """
+# Alien Invasion
+# Author: Daniel Joo
+# Purpose: Defines the Bullet class, which represents a single bullet fired from the ship.
+# Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+# Date: August 1, 2026
+# """
+# import pygame
+# from pygame.sprite import Sprite
+# from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from alien_invasion import AlienInvasion
+# if TYPE_CHECKING:
+#     from alien_invasion import AlienInvasion
 
-class Bullet(Sprite):
-    """A single bullet fired from the ship, moving upward until it leaves the screen."""
-    def __init__(self, game: 'AlienInvasion'):
-        """Create a bullet positioned at the top of the ship.
+# class Bullet(Sprite):
+#     """A single bullet fired from the ship, moving upward until it leaves the screen."""
+#     def __init__(self, game: 'AlienInvasion'):
+#         """Create a bullet positioned at the top of the ship.
 
-        Args:
-            game: The AlienInvasion game instance.
-        """
-        super().__init__()
+#         Args:
+#             game: The AlienInvasion game instance.
+#         """
+#         super().__init__()
 
-        self.screen = game.screen
-        self.settings = game.settings
+#         self.screen = game.screen
+#         self.settings = game.settings
         
-        self.image = pygame.image.load(self.settings.bullet_file).convert_alpha()
-        self.image = pygame.transform.scale(self.image, (self.settings.bullet_w, self.settings.bullet_h))
-        self.rect = self.image.get_rect()
-        self.rect.midtop = game.ship.rect.midtop
-        self.y = float(self.rect.y)
+#         self.image = pygame.image.load(self.settings.bullet_file).convert_alpha()
+#         self.image = pygame.transform.scale(self.image, (self.settings.bullet_w, self.settings.bullet_h))
+#         self.rect = self.image.get_rect()
+#         self.rect.midtop = game.ship.rect.midtop
+#         self.y = float(self.rect.y)
 
-    def update(self):
-        """Move the bullet upward based on the set speed"""
-        self.y -= self.settings.bullet_speed
-        self.rect.y = int(self.y)
+#     def update(self):
+#         """Move the bullet upward based on the set speed"""
+#         self.y -= self.settings.bullet_speed
+#         self.rect.y = int(self.y)
     
-    def draw_bullet(self):
-        """Draw the bullet at its current position."""
-        self.screen.blit(self.image, self.rect)
+#     def draw_bullet(self):
+#         """Draw the bullet at its current position."""
+#         self.screen.blit(self.image, self.rect)

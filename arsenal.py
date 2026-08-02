@@ -1,53 +1,53 @@
-"""
-Alien Invasion
-Author: Daniel Joo
-Purpose: Defines the Arsenal class, which manages the collection of bullets fired by the ship.
-Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
-Date: August 1, 2026
-"""
-import pygame
-from bullet import Bullet
-from typing import TYPE_CHECKING
+# """
+# Alien Invasion
+# Author: Daniel Joo
+# Purpose: Defines the Arsenal class, which manages the collection of bullets fired by the ship.
+# Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+# Date: August 1, 2026
+# """
+# import pygame
+# from bullet import Bullet
+# from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from alien_invasion import AlienInvasion
+# if TYPE_CHECKING:
+#     from alien_invasion import AlienInvasion
 
-class Arsenal:
-    """Manages the arsenal of bullets fired by the ship."""
-    def __init__(self, game: 'AlienInvasion'):
-        """Initialize an empty arsenal to hold the ship's bullets.
+# class Arsenal:
+#     """Manages the arsenal of bullets fired by the ship."""
+#     def __init__(self, game: 'AlienInvasion'):
+#         """Initialize an empty arsenal to hold the ship's bullets.
 
-        Args:
-            game: The AlienInvasion game instance.
-        """
-        self.game = game
-        self.settings = game.settings
-        self.arsenal = pygame.sprite.Group()
+#         Args:
+#             game: The AlienInvasion game instance.
+#         """
+#         self.game = game
+#         self.settings = game.settings
+#         self.arsenal = pygame.sprite.Group()
     
-    def update_arsenal(self):
-        """Update the position of every bullet and remove any that leave the screen."""
-        self.arsenal.update()
-        self._remove_bullets_offscreen()
+#     def update_arsenal(self):
+#         """Update the position of every bullet and remove any that leave the screen."""
+#         self.arsenal.update()
+#         self._remove_bullets_offscreen()
 
-    def _remove_bullets_offscreen(self):
-        """Remove bullets from the arsenal once they move past the top of the screen."""
-        for bullet in self.arsenal.copy():
-            if bullet.rect.bottom <= 0:
-                self.arsenal.remove(bullet)
+#     def _remove_bullets_offscreen(self):
+#         """Remove bullets from the arsenal once they move past the top of the screen."""
+#         for bullet in self.arsenal.copy():
+#             if bullet.rect.bottom <= 0:
+#                 self.arsenal.remove(bullet)
 
-    def draw(self):
-        """Draw every bullet in the arsenal to the screen."""
-        for bullet in self.arsenal:
-            bullet.draw_bullet()
+#     def draw(self):
+#         """Draw every bullet in the arsenal to the screen."""
+#         for bullet in self.arsenal:
+#             bullet.draw_bullet()
     
-    def fire_bullet(self):
-        """Fire a new bullet if the arsenal has not reached capacity.
+#     def fire_bullet(self):
+#         """Fire a new bullet if the arsenal has not reached capacity.
 
-        Returns:
-            bool: True if a bullet was fired, False if the arsenal is full.
-        """
-        if len(self.arsenal) < self.settings.bullet_amount:
-            new_bullet = Bullet(self.game)
-            self.arsenal.add(new_bullet)
-            return True
-        return False
+#         Returns:
+#             bool: True if a bullet was fired, False if the arsenal is full.
+#         """
+#         if len(self.arsenal) < self.settings.bullet_amount:
+#             new_bullet = Bullet(self.game)
+#             self.arsenal.add(new_bullet)
+#             return True
+#         return False

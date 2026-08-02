@@ -1,91 +1,91 @@
-"""
-Alien Invasion
-Author: Daniel Joo
-Purpose: Defines the Game Stats class, which tracks the player's score, lives, level, and a persistent high score across sessions.
-Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
-Date: August 1, 2026
-"""
-from pathlib import Path
-import json
+# """
+# Alien Invasion
+# Author: Daniel Joo
+# Purpose: Defines the Game Stats class, which tracks the player's score, lives, level, and a persistent high score across sessions.
+# Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
+# Date: August 1, 2026
+# """
+# from pathlib import Path
+# import json
 
-from typing import TYPE_CHECKING
+# from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from alien_invasion import AlienInvasion
-
-
-class GameStats():
-    """Tracks stats for the game."""
-    def __init__(self, game: 'AlienInvasion'):
-        """Initialize game stats.
-
-        Args:
-            game: The AlienInvasion game instance.
-        """
-        self.game = game
-        self.settings = game.settings
-        self.max_score = 0
-        self.init_saved_scores()
-        self.reset_stats()
-
-    def init_saved_scores(self):
-        """Load the saved high score or create a new file if none."""
-        self.path = self.settings.scores_file
-        if self.path.exists() and self.path.stat().st_size > 20:
-            contents = self.path.read_text()
-            scores = json.loads(contents)
-            self.hi_score = scores.get('hi_score', 0)
-        else:
-            self.hi_score = 0
-            self.save_scores()
-
-    def save_scores(self):
-        """Write the current high score to scores file as JSON."""
-        scores = {
-            'hi_score': self.hi_score
-        }
-        contents = json.dumps(scores, indent=4)
-        try:
-            self.path.write_text(contents)
-        except FileNotFoundError as e:
-            print(f'File Not Found; {e}')
+# if TYPE_CHECKING:
+#     from alien_invasion import AlienInvasion
 
 
-    def reset_stats(self):
-        """Reset per-game stats to their starting values."""
-        self.ships_left = self.settings.starting_ship_count
-        self.score = 0
-        self.level = 1
+# class GameStats():
+#     """Tracks stats for the game."""
+#     def __init__(self, game: 'AlienInvasion'):
+#         """Initialize game stats.
 
-    def update(self, collisions):
-        """Update score, max score, and high score after alien collisions.
+#         Args:
+#             game: The AlienInvasion game instance.
+#         """
+#         self.game = game
+#         self.settings = game.settings
+#         self.max_score = 0
+#         self.init_saved_scores()
+#         self.reset_stats()
 
-        Args:
-            collisions: A dictionary of collided alens mapped to the sprites they collided with.
-        """
-        self._update_score(collisions)
-        self._update_max_score()
-        self._update_hi_score()
+#     def init_saved_scores(self):
+#         """Load the saved high score or create a new file if none."""
+#         self.path = self.settings.scores_file
+#         if self.path.exists() and self.path.stat().st_size > 20:
+#             contents = self.path.read_text()
+#             scores = json.loads(contents)
+#             self.hi_score = scores.get('hi_score', 0)
+#         else:
+#             self.hi_score = 0
+#             self.save_scores()
 
-    def _update_max_score(self):
-        """Update the max score if the current score is higher."""
-        if self.score > self.max_score:
-            self.max_score = self.score
+#     def save_scores(self):
+#         """Write the current high score to scores file as JSON."""
+#         scores = {
+#             'hi_score': self.hi_score
+#         }
+#         contents = json.dumps(scores, indent=4)
+#         try:
+#             self.path.write_text(contents)
+#         except FileNotFoundError as e:
+#             print(f'File Not Found; {e}')
 
-    def _update_hi_score(self):
-        """Update the high score if the current score is higher."""
-        if self.score > self.hi_score:
-            self.hi_score = self.score
 
-    def _update_score(self, collisions):
-        """Increase the score based on the number of aliens destroyed.
+#     def reset_stats(self):
+#         """Reset per-game stats to their starting values."""
+#         self.ships_left = self.settings.starting_ship_count
+#         self.score = 0
+#         self.level = 1
 
-        Args:
-            collisions: A dictionary of collided alens mapped to the sprites they collided with.
-        """
-        for alien in collisions.values():
-            self.score += self.settings.alien_points
+#     def update(self, collisions):
+#         """Update score, max score, and high score after alien collisions.
 
-    def update_level(self):
-        """Increment the level by one."""
-        self.level +=1
+#         Args:
+#             collisions: A dictionary of collided alens mapped to the sprites they collided with.
+#         """
+#         self._update_score(collisions)
+#         self._update_max_score()
+#         self._update_hi_score()
+
+#     def _update_max_score(self):
+#         """Update the max score if the current score is higher."""
+#         if self.score > self.max_score:
+#             self.max_score = self.score
+
+#     def _update_hi_score(self):
+#         """Update the high score if the current score is higher."""
+#         if self.score > self.hi_score:
+#             self.hi_score = self.score
+
+#     def _update_score(self, collisions):
+#         """Increase the score based on the number of aliens destroyed.
+
+#         Args:
+#             collisions: A dictionary of collided alens mapped to the sprites they collided with.
+#         """
+#         for alien in collisions.values():
+#             self.score += self.settings.alien_points
+
+#     def update_level(self):
+#         """Increment the level by one."""
+#         self.level +=1
