@@ -30,7 +30,7 @@ class Settings:
         self.laser_sound = self.assets_path / 'sound' / 'laser.mp3'
         self.impact_sound = self.assets_path / 'sound' / 'impactSound.mp3'
 
-        self.alien_file = self.assets_path / 'images' / 'enemy_4.png'
+        self.alien_file = self.assets_path / 'images' / 'Alien_2_Enlarged.png'
         self.alien_w = 40
         self.alien_h = 40
         self.fleet_direction = 1
