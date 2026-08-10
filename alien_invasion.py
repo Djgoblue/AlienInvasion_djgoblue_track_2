@@ -47,11 +47,14 @@ class AlienInvasion:
         self.impact = pygame.mixer.Sound(self.settings.impact_sound)
         self.impact.set_volume(0.7)
         
+        pygame.mixer.music.load(self.settings.background_music)
+        pygame.mixer.music.set_volume(0.3)
+        pygame.mixer.music.play(loops=-1)
 
         self.ship = Ship(self, Arsenal(self))
         self.alien_fleet = AlienFleet(self)
 
-        self.play_button = Button(self, 'Play')
+        self.play_button = Button(self)
         self.game_active = False
 
     def run_game(self):

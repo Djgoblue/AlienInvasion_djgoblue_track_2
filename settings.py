@@ -4,6 +4,11 @@ Author: Daniel Joo
 Purpose: Defines the Settings class, which stores all configurable settings for the Alien Invasion game.
 Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
 Date: August 2, 2026
+Assets: All assets are sourced from free-to-use websites
+Impact Flash by darkmg https://opengameart.org/content/impact-flash
+Laser Fire by dklon https://opengameart.org/content/laser-fire
+Through Space by maxstack https://opengameart.org/content/through-space
+Space Shooter GUI by Craftpix.net https://craftpix.net/freebies/free-space-shooter-game-gui/?utm_campaign=Website&utm_source=itch.io&utm_medium=public
 """
 from pathlib import Path
 class Settings:
@@ -27,22 +32,22 @@ class Settings:
         self.ship_h = 60
 
         self.bullet_file = self.assets_path / 'images' / 'laserBullet.png'
-        self.laser_sound = self.assets_path / 'sound' / 'laser.mp3'
-        self.impact_sound = self.assets_path / 'sound' / 'impactSound.mp3'
+        self.laser_sound = self.assets_path / 'sound' / 'laser1.wav'
+        self.impact_sound = self.assets_path / 'sound' / '15_impact_flesh_02.mp3'
+        self.background_music = self.assets_path / 'sound' / 'ObservingTheStar.ogg'
 
         self.alien_file = self.assets_path / 'images' / 'Alien_2_Enlarged.png'
         self.alien_w = 40
         self.alien_h = 40
         self.fleet_direction = 1
 
-        self.button_w = 200
-        self.button_h = 50
-        self.button_color= (0, 135, 50)
+        self.button_file = self.assets_path / 'images' / 'Play_button.png'
+        self.button_w = 210
+        self.button_h = 210
 
         self.text_color = (255, 255, 255)
-        self.button_font_size = 48
         self.HUD_font_size = 20
-        self.font_file = self.assets_path / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
+        self.font_file = self.assets_path / 'Fonts' / 'Orbitron-Bold.ttf'
 
     def initialize_dynamic_settings(self):
         """Default settings values, resets to this at the start of new game."""

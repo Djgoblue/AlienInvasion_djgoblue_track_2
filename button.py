@@ -5,7 +5,7 @@ Purpose: Defines the Button class, which represents a clickable play button in t
 Starter Code: Based on the Alien Invasion tutorial code from Gabriel Walters at https://github.com/RedBeard41/alien_Invasion_starter.
 Date: August 1, 2026
 """
-import pygame.font
+import pygame
 
 from typing import TYPE_CHECKING
 
@@ -13,38 +13,28 @@ if TYPE_CHECKING:
         from alien_invasion import AlienInvasion
 
 class Button:
-    """A clickable rectangular button with text."""
-    def __init__(self, game: 'AlienInvasion', msg): 
+    """A clickable play button."""
+    def __init__(self, game: 'AlienInvasion'): 
         """Create a button and its text.
 
         Args:
             game: The AlienInvasion game instance.
-            msg: The text to display on button.
         """
         self.game = game
         self.screen = game.screen
         self.boundaries = game.screen.get_rect()
         self.settings = game.settings
-        self.font = pygame.font.Font(self.settings.font_file,
-            self.settings.button_font_size)
+
+        self.image = pygame.image.load(self.settings.button_file).convert_alpha()
+        self.image = pygame.transform.scale(self.image,
+            (self.settings.button_w, self.settings.button_h)
+            ) 
         self.rect = pygame.Rect(0,0, self.settings.button_w, self.settings.button_h)
         self.rect.center = self.boundaries.center
-        self._prep_msg(msg)
-
-    def _prep_msg(self, msg):
-        """Create the text and center it within the button.
-
-        Args:
-            msg: The text to display on button.
-        """
-        self.msg_image = self.font.render(msg, True, self.settings.text_color, None)
-        self.msg_image_rect = self.msg_image.get_rect()
-        self.msg_image_rect.center = self.rect.center
 
     def draw(self):
-        """Draw the button's background and text to the screen."""
-        self.screen.fill(self.settings.button_color, self.rect)
-        self.screen.blit(self.msg_image, self.msg_image_rect)
+        """Draw the button's image to the screen."""
+        self.screen.blit(self.image, self.rect)
 
     def check_clicked(self, mouse_pos):
         """Check whether the button has been pressed.
