@@ -47,6 +47,7 @@ class Settings:
 
         self.text_color = (255, 255, 255)
         self.HUD_font_size = 20
+        self.hud_border_color = (45, 212, 191)
         self.font_file = self.assets_path / 'Fonts' / 'Orbitron-Bold.ttf'
 
     def initialize_dynamic_settings(self):

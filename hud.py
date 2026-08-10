@@ -27,8 +27,9 @@ class HUD:
         self.font = pygame.font.Font(self.settings.font_file,
             self.settings.HUD_font_size)
         self.padding = 20
-        self.update_scores()
+        self.border_color = self.settings.hud_border_color
         self._setup_life_image()
+        self.update_scores()
         self.update_level()
 
     def _setup_life_image(self):
@@ -49,9 +50,27 @@ class HUD:
 
     def update_scores(self):
         """Update the images and positions for all three scores."""
+        self._update_hi_score()
         self._update_max_score()
         self._update_score()
-        self._update_hi_score()
+        
+    def _update_hi_score(self):
+        """Render the all-time high schore and center it at the top of the screen."""
+        hi_score_str = f'Hi-Score: {self.game_stats.hi_score: ,.0f}'
+        self.hi_score_image = self.font.render(hi_score_str, True,
+        self.settings.text_color, None)
+        self.hi_score_rect = self.hi_score_image.get_rect()
+        self.hi_score_rect.right = self.boundaries.right - self.padding
+        self.hi_score_rect.top = self.padding
+
+    def _update_max_score(self):
+        """Render the max score achieved this session and position it at top-right."""
+        max_score_str = f'Max-Score: {self.game_stats.max_score: ,.0f}'
+        self.max_score_image = self.font.render(max_score_str, True,
+            self.settings.text_color, None)
+        self.max_score_rect = self.max_score_image.get_rect()
+        self.max_score_rect.right = self.boundaries.right - self.padding
+        self.max_score_rect.top = self.hi_score_rect.bottom + self.padding
 
     def _update_score(self):
         """Render the current score and poition it below the max score display."""
@@ -62,23 +81,6 @@ class HUD:
         self.score_rect.right = self.boundaries.right - self.padding
         self.score_rect.top = self.max_score_rect.bottom + self.padding
 
-    def _update_max_score(self):
-        """Render the max score achieved this session and position it at top-right."""
-        max_score_str = f'Max-Score: {self.game_stats.max_score: ,.0f}'
-        self.max_score_image = self.font.render(max_score_str, True,
-            self.settings.text_color, None)
-        self.max_score_rect = self.max_score_image.get_rect()
-        self.max_score_rect.right = self.boundaries.right - self.padding
-        self.max_score_rect.top = self.padding
-
-    def _update_hi_score(self):
-        """Render the all-time high schore and center it at the top of the screen."""
-        hi_score_str = f'Hi-Score: {self.game_stats.hi_score: ,.0f}'
-        self.hi_score_image = self.font.render(hi_score_str, True,
-        self.settings.text_color, None)
-        self.hi_score_rect = self.hi_score_image.get_rect()
-        self.hi_score_rect.midtop = (self.boundaries.centerx, self.padding)
-
     def update_level(self):
         """Update the level number and position it below the life display."""
         level_str = f'Level: {self.game_stats.level: ,.0f}'
@@ -88,10 +90,26 @@ class HUD:
         self.level_rect.left = self.padding
         self.level_rect.top = self.life_rect.bottom + self.padding
 
+    def _draw_border(self, *rects):
+        """Draw a border box around the score texts and life display.
+ 
+        Args:
+            *rects: score text and life display rects.
+        """
+        box = rects[0].unionall(rects[1:])
+        box.inflate_ip(self.padding, self.padding)
+        pygame.draw.rect(self.screen, self.border_color, box, width=2, border_radius=8)
+
     def draw(self):
         """Draw the high score, max score, and current score to the screen."""
+        lives_count = max(self.game_stats.ships_left, 1)
+        lives_width = lives_count * (self.life_rect.width + self.padding) - self.padding
+        lives_area = pygame.Rect(self.padding, self.padding, lives_width, self.life_rect.height)
+        self._draw_border(lives_area, self.level_rect)
+        self._draw_lives()
+        self.screen.blit(self.level_image, self.level_rect)
+ 
+        self._draw_border(self.hi_score_rect, self.max_score_rect, self.score_rect)
         self.screen.blit(self.hi_score_image, self.hi_score_rect)
         self.screen.blit(self.max_score_image, self.max_score_rect)
-        self.screen.blit(self.score_image, self.score_rect)
-        self.screen.blit(self.level_image, self.level_rect)
-        self._draw_lives()       
+        self.screen.blit(self.score_image, self.score_rect)     
