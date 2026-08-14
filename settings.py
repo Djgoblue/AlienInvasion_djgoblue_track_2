@@ -24,7 +24,7 @@ class Settings:
         self.assets_path = self.base_path / 'Assets'
 
         self.bg_file = self.assets_path / 'images' / 'earth.jpg'
-        self.difficulty_scale = 1.1
+        self.difficulty_scale = 1.5
         self.scores_file = self.assets_path / 'file' / 'scores.json'
 
         self.ship_file = self.assets_path / 'images' / 'spaceship.png'
